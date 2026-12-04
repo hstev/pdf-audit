@@ -1,35 +1,88 @@
+<p align="center">
+  <img src="docs/banner.svg" alt="PDF Audit: auditoría de documentos PDF en el navegador" width="100%">
+</p>
+
+<p align="center">
+  <a href="https://hstev.github.io/pdf-audit/"><strong>Abrir la aplicación</strong></a> ·
+  <a href="#instalación">Instalación</a> ·
+  <a href="#funcionalidades">Funcionalidades</a> ·
+  <a href="#arquitectura">Arquitectura</a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/hstev/pdf-audit/actions/workflows/deploy.yml"><img alt="Despliegue" src="https://github.com/hstev/pdf-audit/actions/workflows/deploy.yml/badge.svg"></a>
+  <img alt="Licencia MIT" src="https://img.shields.io/badge/licencia-MIT-blue">
+  <img alt="Node 24" src="https://img.shields.io/badge/node-24-339933">
+</p>
+
 # PDF Audit
 
-Herramienta de código abierto para auditar documentos PDF **íntegramente en el navegador**. El archivo nunca sale del equipo: se lee, se analiza y se presenta localmente.
+Herramienta de código abierto para auditar documentos PDF **íntegramente en el navegador**. El archivo nunca sale del equipo: se lee, se analiza y se muestra en local, sin servidor y sin servicios que requieran registro o token.
 
-Muestra, organizado según ISO 32000-2:
+![Validación de una firma digital](docs/screenshots/signatures.png)
 
-- **Archivo e integridad:** tamaño, huellas MD5/SHA-1/SHA-256/SHA-512, cabecera y bytes finales.
-- **Estructura y revisiones:** tablas y flujos xref, trailer, linealización y actualizaciones incrementales. Cada revisión se puede descargar tal como estaba.
-- **Metadatos:** diccionario Info, XMP y conformidad PDF/A y PDF/UA declarada.
-- **Firmas digitales:** ByteRange, cobertura, digest, firma CMS, cadena de certificados, sellos de tiempo RFC 3161, DocMDP y DSS.
-- **Seguridad:** cifrado, permisos, JavaScript y acciones.
-- **Contenido:** páginas, anotaciones, formularios (en árbol), fuentes, imágenes, marcadores, adjuntos y capas.
-- **Vista del documento:** visor con texto seleccionable, zoom, ajuste al ancho o a la página, giro y resaltado de anotaciones. Se abre en una página concreta desde Páginas o Anotaciones (`#/viewer?page=N`).
-- **Árbol de objetos:** navegable, con vista previa de flujos decodificados.
-- **Hallazgos:** clasificados por severidad.
+## Funcionalidades
 
-La interfaz está en español e inglés. El idioma se detecta del navegador y se puede cambiar desde la cabecera.
+| Área | Qué muestra |
+| --- | --- |
+| **Resumen** | Veredicto, cifras clave y hallazgos ordenados por severidad. |
+| **Vista del documento** | Visor con texto seleccionable, zoom, ajuste al ancho o a la página, giro y resaltado de anotaciones. Se abre en una página concreta desde Páginas o Anotaciones (`#/viewer?page=N`). |
+| **Archivo e integridad** | Tamaño, tipo, identificadores `/ID` y huellas MD5, SHA-1, SHA-256 y SHA-512. |
+| **Estructura y revisiones** | Cabecera, tablas y flujos xref, trailers, linealización y actualizaciones incrementales. Cada revisión se puede descargar tal como estaba. Recuento de palabras clave de riesgo (como pdfid). |
+| **Metadatos** | Diccionario Info, paquete XMP, idioma y conformidad PDF/A y PDF/UA declarada. |
+| **Firmas digitales** | ByteRange y cobertura, digest, firma CMS, cadena de certificados X.509, sellos de tiempo RFC 3161, certificación DocMDP, bloqueo de campos y DSS (PAdES LTV). |
+| **Seguridad y acciones** | Cifrado (RC4, AES-128, AES-256), permisos, JavaScript con su evento disparador, acciones y enlaces externos. |
+| **Contenido** | Páginas y sus cajas, anotaciones, formularios en árbol, fuentes, imágenes, marcadores, adjuntos y capas. |
+| **Árbol de objetos** | Recorrido desde el trailer con referencias resolubles y vista previa de flujos decodificados. |
+| **Diagnóstico** | Duración y resultado de cada paso del análisis. |
 
-## Requisitos y uso
+Además:
 
-Requiere Node ≥ 22; el repositorio fija 24 en `.nvmrc`.
+- **Progreso visible:** porcentaje de carga y mensaje de cada paso del análisis.
+- **Documentos cifrados:** pide la contraseña, que solo se usa en memoria.
+- **Referencias a las normas:** cada cita (ISO 32000-2, PDF/A, PDF/UA, XMP, PAdES, RFC 5652, 5280, 3161…) tiene un icono **(?)** que abre la fuente.
+- **Español e inglés:** el idioma se detecta del navegador y se cambia desde la cabecera.
+- **Tema claro y oscuro**, diseño adaptado a móvil y navegación por teclado.
+- **Exportación** del informe completo en JSON (independiente del idioma).
+
+![Vista del documento](docs/screenshots/viewer.png)
+
+## Instalación
+
+### Requisitos
+
+- [Node.js](https://nodejs.org/) 24 (indicado en `.nvmrc`; funciona desde la 22).
+- npm, incluido con Node.
+
+### Desarrollo local
 
 ```bash
-nvm use
-npm install
-npm run dev        # servidor de desarrollo
-npm run build      # typecheck + build de producción (dist/ es estático)
-npm test           # pruebas de integración del motor
-npm run lint
+git clone https://github.com/hstev/pdf-audit.git
+cd pdf-audit
+nvm use            # opcional, si usa nvm
+npm ci
+npm run dev        # http://localhost:5173
 ```
 
-El resultado de `build` es un sitio estático: se puede servir desde cualquier hosting sin backend.
+### Scripts
+
+| Comando | Descripción |
+| --- | --- |
+| `npm run dev` | Servidor de desarrollo con recarga en caliente. |
+| `npm run build` | Comprobación de tipos y compilación de producción en `dist/`. |
+| `npm run preview` | Sirve la compilación para revisarla. |
+| `npm test` | Pruebas de integración del motor y de las traducciones. |
+| `npm run lint` | ESLint. |
+
+### Publicar
+
+`dist/` es un sitio estático: se puede servir desde cualquier hosting, sin backend. Si se publica en una subruta, indíquela al compilar:
+
+```bash
+npm run build -- --base=/mi-ruta/
+```
+
+El repositorio incluye el flujo `.github/workflows/deploy.yml`. Con cada push a `main` ejecuta lint, pruebas y compilación con Node 24, y publica en GitHub Pages. Para activarlo, en **Settings → Pages** elija **GitHub Actions** como origen.
 
 ## Arquitectura
 
@@ -105,4 +158,4 @@ python3 -m venv .venv && .venv/bin/pip install pyhanko pypdf reportlab pillow cr
 
 ## Licencia
 
-MIT.
+[MIT](LICENSE).
