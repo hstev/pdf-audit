@@ -16,6 +16,11 @@
   font-family: var(--font-mono);
   color: var(--text-subtle);
   white-space: nowrap;
+
+  /* En pantallas estrechas una cita larga («§12.3 · §7.11 · §8.11») puede partirse. */
+  @media (width < 600px) {
+    white-space: normal;
+  }
 }
 
 .withHelp {

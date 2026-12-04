@@ -50,6 +50,8 @@
 }
 
 .scroller {
+  /* Contenedor posicionado: el texto oculto para lectores de pantalla (position: absolute) no escapa del desplazamiento. */
+  position: relative;
   overflow-x: auto;
 }
 

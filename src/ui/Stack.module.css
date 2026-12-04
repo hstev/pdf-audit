@@ -1,5 +1,7 @@
 .stack {
   display: grid;
+  /* Una sola columna que no crece con el contenido: tablas y bloques largos se desplazan dentro. */
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-5);
   min-width: 0;
 }
