@@ -1,10 +1,10 @@
-import { Download, FileSignature } from 'lucide-react';
+import { Clock, Download, FileSignature, ShieldCheck } from 'lucide-react';
 import type { TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';
-import type { RevisionInfo } from '@/core/model/report';
+import type { RevisionInfo, SignatureInfo } from '@/core/model/report';
 import { useMessage } from '@/i18n/useMessage';
 import { downloadBlob, baseName } from '@/lib/download';
-import { formatBytes, formatNumber } from '@/lib/format';
+import { formatBytes, formatDateTime, formatNumber } from '@/lib/format';
 import { Badge, Button, Card, DataTable, KeyValueList, SectionHeader, TreeView, WithHelp, layout, type Tone } from '@/ui';
 import { iso } from '@/lib/standards';
 import { useReport } from '../ReportContext';
@@ -71,7 +71,10 @@ export function StructureSection() {
         </Card>
       </div>
 
-      <Card title={<WithHelp refs={iso('§7.5.6')}>{t('structure.revisionsTitle')}</WithHelp>} description={t('structure.revisionsDescription')}>
+      <Card
+        title={<WithHelp refs={iso('§7.5.6')}>{t('structure.revisionsTitle')}</WithHelp>}
+        description={`${t('structure.revisionsDescription')} ${t('structure.dates.note')}`}
+      >
         <ol className={styles.timeline} role="list">
           {s.revisions.map((rev) => (
             <li key={rev.index} className={styles.revision}>
@@ -97,6 +100,7 @@ export function StructureSection() {
                     {t('structure.download')}
                   </Button>
                 </div>
+                <RevisionDate revision={rev} signatures={report.signatures?.signatures ?? []} />
                 <p className={styles.revMeta}>
                   {t('structure.revisionMeta', {
                     start: rev.startOffset,
@@ -205,4 +209,58 @@ function xrefLabel(t: TFunction<['report', 'common']>, rev: RevisionInfo): strin
 
 function yesNo(t: TFunction<['report', 'common']>, value: boolean): string {
   return value ? t('common:values.yes') : t('common:values.no');
+}
+
+type DateSource = 'timestamp' | 'signingTime' | 'claimed' | 'modified' | 'created';
+
+/**
+ * Fecha más fiable de una revisión: la de la firma que la cierra (sello de
+ * tiempo, signingTime o /M) o, si no hay firma, la del diccionario Info.
+ */
+function revisionDate(
+  revision: RevisionInfo,
+  signatures: SignatureInfo[],
+): { iso: string; source: DateSource; verified: boolean } | null {
+  for (const index of revision.signatureIndexes) {
+    const sig = signatures.find((s) => s.index === index);
+    if (!sig) continue;
+    const ts = sig.timestamp;
+    if (ts?.genTime) return { iso: ts.genTime, source: 'timestamp', verified: !!ts.signatureValid && !!ts.imprintValid };
+    if (sig.signingTime) return { iso: sig.signingTime, source: 'signingTime', verified: false };
+    if (sig.claimedSigningTime) return { iso: sig.claimedSigningTime, source: 'claimed', verified: false };
+  }
+  const info = revision.infoDates;
+  if (!info) return null;
+  // La original se fecha por su creación; las actualizaciones, por la última modificación.
+  const order: DateSource[] = revision.index === 0 ? ['created', 'modified'] : ['modified', 'created'];
+  for (const source of order) {
+    const iso = info[source as 'created' | 'modified'];
+    if (iso) return { iso, source, verified: false };
+  }
+  return null;
+}
+
+function RevisionDate({ revision, signatures }: { revision: RevisionInfo; signatures: SignatureInfo[] }) {
+  const { t } = useTranslation(['report', 'common']);
+  const date = revisionDate(revision, signatures);
+  if (!date) {
+    return (
+      <p className={styles.revDate}>
+        <Clock aria-hidden="true" />
+        <span className="muted">{t('structure.dates.none')}</span>
+      </p>
+    );
+  }
+  return (
+    <p className={styles.revDate}>
+      <Clock aria-hidden="true" />
+      <time dateTime={date.iso}>{formatDateTime(date.iso)}</time>
+      <span className="muted">· {t(`structure.dates.${date.source}`)}</span>
+      {date.verified && (
+        <Badge tone="success" icon={<ShieldCheck />}>
+          {t('structure.dates.timestampVerified')}
+        </Badge>
+      )}
+    </p>
+  );
 }

@@ -65,6 +65,22 @@
   margin-right: auto;
 }
 
+.revDate {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+  margin-block: 2px var(--space-1);
+  font-size: var(--text-sm);
+  font-weight: 500;
+
+  & > svg {
+    width: 15px;
+    height: 15px;
+    color: var(--text-muted);
+  }
+}
+
 .revMeta {
   font-size: var(--text-sm);
   color: var(--text-muted);

@@ -7,6 +7,7 @@
  * realmente está escrito en el archivo, incluso si está dañado.
  */
 
+import { parsePdfDate } from '../util/pdfDate';
 import { msg, type Message } from '../model/message';
 import type {
   KeywordCount,
@@ -91,6 +92,8 @@ export function parseStructure(bytes: Uint8Array): StructureCore {
       definedObjects: body.objects,
       sha256: null,
       signatureIndexes: [],
+      // Con cifrado las cadenas del Info están cifradas: no se pueden leer aquí.
+      infoDates: xref?.trailer?.info && !xref.trailer.encrypt ? readInfoDates(text, xref.trailer.info) : null,
     });
     start = end;
   });
@@ -110,6 +113,36 @@ export function parseStructure(bytes: Uint8Array): StructureCore {
     xrefStreams,
     keywords: countKeywords(bytes),
   };
+}
+
+/**
+ * Lee /CreationDate y /ModDate del diccionario Info si la revisión lo define
+ * como objeto sin comprimir. Devuelve null si el Info no cambia en ella.
+ */
+export function readInfoDates(revisionText: string, infoRef: string): RevisionInfo['infoDates'] {
+  const [num, gen] = infoRef.split(' ');
+  if (!gen) return null;
+  const header = new RegExp(`(?:^|[^\\d])${num}\\s+${gen}\\s+obj\\b`, 'g');
+  let start = -1;
+  // La última definición de la revisión es la que vale.
+  for (let m = header.exec(revisionText); m; m = header.exec(revisionText)) start = m.index;
+  if (start === -1) return null;
+  const end = revisionText.indexOf('endobj', start);
+  const body = revisionText.slice(start, end === -1 ? start + 8192 : end);
+  const date = (key: string) => {
+    const m = new RegExp(`/${key}\\s*\\(((?:\\\\.|[^\\\\)])*)\\)`).exec(body);
+    return m ? parsePdfDate(unescapeLiteral(m[1])) : null;
+  };
+  const dates = { created: date('CreationDate'), modified: date('ModDate') };
+  return dates.created || dates.modified ? dates : null;
+}
+
+/** Quita los escapes de una cadena literal PDF (ISO 32000-2 §7.3.4.2): \\ddd, \\n, \\(… */
+function unescapeLiteral(raw: string): string {
+  const named: Record<string, string> = { n: '\n', r: '\r', t: '\t', b: '\b', f: '\f' };
+  return raw.replace(/\\([0-7]{1,3}|[\s\S])/g, (_, esc: string) =>
+    /^[0-7]/.test(esc) ? String.fromCharCode(parseInt(esc, 8)) : (named[esc] ?? (esc === '\n' || esc === '\r' ? '' : esc)),
+  );
 }
 
 /** Posiciones (exclusivas) donde termina cada revisión: tras "%%EOF" + EOL. */

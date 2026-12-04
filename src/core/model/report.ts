@@ -65,6 +65,11 @@ export interface RevisionInfo {
   sha256: string | null;
   /** Índices de las firmas cuyo ByteRange termina en esta revisión. */
   signatureIndexes: number[];
+  /**
+   * Fechas del diccionario Info si esta revisión lo redefine (ISO 8601).
+   * Son declaradas por el software que escribió el archivo: no están verificadas.
+   */
+  infoDates: { created: string | null; modified: string | null } | null;
 }
 
 export interface KeywordCount {
