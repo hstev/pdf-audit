@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { formatBytes } from '@/lib/format';
 import { Badge, Card, DataTable, SectionHeader, Tabs, layout } from '@/ui';
+import { iso } from '@/lib/standards';
 import { useReport } from '../ReportContext';
 import { Unavailable } from './Unavailable';
 
@@ -17,7 +18,7 @@ export function ResourcesSection() {
 
   return (
     <div className={layout.stack}>
-      <SectionHeader title={t('resources.title')} reference="ISO 32000-2 §9 · §8.9" description={t('resources.description')} />
+      <SectionHeader title={t('resources.title')} reference={[iso('§9'), iso('§8.9')]} description={t('resources.description')} />
       <Card>
         <Tabs
           label={t('resources.types')}

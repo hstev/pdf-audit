@@ -28,6 +28,21 @@
     background: var(--surface-hover);
   }
 
+  /* En móvil solo se ve el icono: el select nativo sigue abriendo la lista. */
+  @media (width < 720px) {
+    width: 32px;
+    padding: 0;
+    color: transparent;
+    appearance: none;
+    border-color: transparent;
+    background: transparent;
+
+    & option {
+      color: var(--text);
+      background: var(--surface);
+    }
+  }
+
   &:focus-visible {
     outline: none;
     border-color: var(--accent);

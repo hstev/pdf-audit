@@ -83,7 +83,7 @@ const report: Catalog<typeof es> = {
     mime: 'MIME type',
     lastModified: 'Last modified (file system)',
     identifiers: 'Document identifiers',
-    identifiersDescription: 'Trailer /ID identifier (ISO 32000-2 §14.4).',
+    identifiersDescription: 'Trailer /ID identifier.',
     permanentId: 'Permanent ID',
     versionId: 'Version ID',
     idDiffers: 'Differs from the permanent ID: the file was modified',
@@ -153,7 +153,6 @@ const report: Catalog<typeof es> = {
       high: 'High',
     },
     linearization: 'Linearization dictionary',
-    linearizationDescription: 'ISO 32000-2, Annex F.',
   },
 
   metadata: {
@@ -347,7 +346,7 @@ const report: Catalog<typeof es> = {
     script: 'Script {{index}}',
     noJavascript: 'No JavaScript',
     actions: 'Actions',
-    actionsDescription: 'Actions found across all document objects (§12.6.4).',
+    actionsDescription: 'Actions found across all document objects.',
     noActions: 'No actions were found.',
     columns: {
       type: 'Type',
@@ -481,7 +480,7 @@ const report: Catalog<typeof es> = {
     none: 'The document contains no digital signatures',
     noneDetail: 'No signature dictionaries with /ByteRange were found.',
     dss: 'Document Security Store (DSS)',
-    dssDescription: 'Long-term validation information (PAdES LTV, ISO 32000-2 §12.8.4.3).',
+    dssDescription: 'Long-term validation information (PAdES LTV).',
     dssCertificates: 'Certificates',
     dssOcsps: 'OCSP responses',
     dssCrls: 'CRLs',
@@ -557,6 +556,7 @@ const report: Catalog<typeof es> = {
     },
     chain: {
       label: 'Certificate chain',
+      standard: 'X.509 certificates as defined in RFC 5280.',
       empty: 'The signature includes no certificates',
       signer: '· signer',
       root: '· root',

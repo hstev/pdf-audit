@@ -3,7 +3,8 @@ import i18next from 'i18next';
 import { useTranslation } from 'react-i18next';
 import type { OutlineNode } from '@/core/model/report';
 import { formatBytes, formatNumber } from '@/lib/format';
-import { Badge, Card, DataTable, EmptyState, KeyValueList, SectionHeader, TreeView, layout, type TreeNode } from '@/ui';
+import { Badge, Card, DataTable, EmptyState, KeyValueList, SectionHeader, TreeView, WithHelp, layout, type TreeNode } from '@/ui';
+import { iso } from '@/lib/standards';
 import { useReport } from '../ReportContext';
 import { Unavailable } from './Unavailable';
 
@@ -17,10 +18,10 @@ export function NavigationSection() {
     <div className={layout.stack}>
       <SectionHeader
         title={t('navigation.title')}
-        reference="ISO 32000-2 §12.3 · §7.11 · §8.11"
+        reference={iso('§12.3 · §7.11 · §8.11')}
         description={t('navigation.description')}
       />
-      <Card title={t('navigation.outline')} description={t('navigation.outlineDescription')}>
+      <Card title={<WithHelp refs={iso('§12.3.3')}>{t('navigation.outline')}</WithHelp>} description={t('navigation.outlineDescription')}>
         {nav.outline.length ? (
           <TreeView label={t('navigation.outline')} nodes={nav.outline.map(toNode)} defaultExpandedDepth={1} />
         ) : (
@@ -28,7 +29,7 @@ export function NavigationSection() {
         )}
       </Card>
 
-      <Card title={t('navigation.attachments')} flush>
+      <Card title={<WithHelp refs={iso('§7.11.4')}>{t('navigation.attachments')}</WithHelp>} flush>
         <DataTable
           label={t('navigation.attachments')}
           rows={nav.attachments}
@@ -53,7 +54,7 @@ export function NavigationSection() {
       </Card>
 
       <div className={layout.grid2}>
-        <Card title={t('navigation.layers')} flush>
+        <Card title={<WithHelp refs={iso('§8.11')}>{t('navigation.layers')}</WithHelp>} flush>
           <DataTable
             label={t('navigation.layersTable')}
             rows={nav.layers}
@@ -82,9 +83,9 @@ export function NavigationSection() {
         <Card title={t('navigation.other')}>
           <KeyValueList
             items={[
-              { label: t('navigation.namedDestinations'), value: formatNumber(nav.namedDestinations) },
+              { label: <WithHelp refs={iso('§12.3.2.4')}>{t('navigation.namedDestinations')}</WithHelp>, value: formatNumber(nav.namedDestinations) },
               {
-                label: t('navigation.pageLabels'),
+                label: <WithHelp refs={iso('§12.4.2')}>{t('navigation.pageLabels')}</WithHelp>,
                 value: nav.pageLabels
                   ? nav.pageLabels.slice(0, 12).join(', ') + (nav.pageLabels.length > 12 ? '…' : '')
                   : t('navigation.notDefined'),

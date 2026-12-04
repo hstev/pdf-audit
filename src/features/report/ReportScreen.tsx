@@ -1,4 +1,5 @@
-import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { ChevronDown } from 'lucide-react';
+import { Suspense, useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { StreamPreview } from '@/core/model/progress';
 import type { AnalysisReport, ReportSectionId } from '@/core/model/report';
@@ -26,6 +27,23 @@ export function ReportScreen({ report, file, password, previewStream }: ReportSc
   const active = route.section;
   const mainRef = useRef<HTMLElement>(null);
   const focusOnChange = useRef(false);
+  // Menú de secciones desplegable (solo en pantallas estrechas).
+  const navId = useId();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const navRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    navRef.current?.querySelector<HTMLElement>('[aria-current="page"]')?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      setMenuOpen(false);
+      menuButtonRef.current?.focus();
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [menuOpen]);
 
   // La sección activa se refleja en la URL (#/firmas…) para enlazar y usar «atrás».
   useEffect(() => {
@@ -45,6 +63,7 @@ export function ReportScreen({ report, file, password, previewStream }: ReportSc
 
   const navigate = useCallback((section: ReportSectionId, options: RouteOptions = {}) => {
     focusOnChange.current = true;
+    setMenuOpen(false);
     const hash = buildHash(section, options);
     if (window.location.hash !== hash) window.location.hash = hash.slice(1);
     setRoute({ section, options });
@@ -56,12 +75,33 @@ export function ReportScreen({ report, file, password, previewStream }: ReportSc
     [report, file, password, route.options, navigate, previewStream, language],
   );
   const groups = useMemo(() => [...new Set(SECTIONS.map((s) => s.group))], []);
-  const Section = SECTIONS.find((s) => s.id === active)?.component ?? SECTIONS[0].component;
+  const activeSection = SECTIONS.find((s) => s.id === active) ?? SECTIONS[0];
+  const Section = activeSection.component;
+  const ActiveIcon = activeSection.icon;
 
   return (
     <ReportContext.Provider value={context}>
       <div className={styles.layout}>
-        <nav className={styles.sidebar} aria-label={t('nav.label')}>
+        <div className={styles.mobileBar}>
+          <button
+            ref={menuButtonRef}
+            type="button"
+            className={styles.menuButton}
+            aria-expanded={menuOpen}
+            aria-controls={navId}
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            <ActiveIcon aria-hidden="true" />
+            <span className={styles.menuLabel}>
+              <span className="visually-hidden">{t('nav.label')}: </span>
+              {t(`nav.sections.${activeSection.id}`)}
+            </span>
+            <span className={styles.menuFile}>{file.name}</span>
+            <ChevronDown aria-hidden="true" className={styles.chevron} />
+          </button>
+        </div>
+        {menuOpen && <div className={styles.backdrop} onClick={() => setMenuOpen(false)} aria-hidden="true" />}
+        <nav ref={navRef} id={navId} className={styles.sidebar} data-open={menuOpen || undefined} aria-label={t('nav.label')}>
           <div className={styles.docCard}>
             <p className={styles.docName} title={file.name}>
               {file.name}

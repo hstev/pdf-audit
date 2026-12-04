@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useMessage } from '@/i18n/useMessage';
 import { formatDateTime } from '@/lib/format';
-import { Badge, Card, CodeBlock, DataTable, EmptyState, KeyValueList, SectionHeader, Tabs, layout } from '@/ui';
+import { Badge, Card, CodeBlock, DataTable, EmptyState, KeyValueList, SectionHeader, Tabs, WithHelp, layout } from '@/ui';
+import { iso } from '@/lib/standards';
 import { useReport } from '../ReportContext';
 import { Unavailable } from './Unavailable';
 
@@ -38,20 +39,20 @@ export function MetadataSection() {
 
   return (
     <div className={layout.stack}>
-      <SectionHeader title={t('metadata.title')} reference="ISO 32000-2 §14.3" description={t('metadata.description')} />
+      <SectionHeader title={t('metadata.title')} reference={[iso('§14.3'), { standard: 'xmp' }]} description={t('metadata.description')} />
 
       <Card title={t('metadata.properties')}>
         <KeyValueList
           columns={2}
           items={[
-            { label: t('metadata.language'), value: m.language },
-            { label: t('metadata.pdfa'), value: m.pdfaConformance ?? t('metadata.notDeclared') },
-            { label: t('metadata.pdfua'), value: m.pdfuaPart ? `PDF/UA-${m.pdfuaPart}` : t('metadata.notDeclared') },
-            { label: t('metadata.tagged'), value: d ? (d.isTagged ? t('metadata.taggedYes') : t('common:values.no')) : null },
+            { label: <WithHelp refs={iso('§14.9.2')}>{t('metadata.language')}</WithHelp>, value: m.language },
+            { label: <WithHelp refs={{ standard: 'pdfa' }}>{t('metadata.pdfa')}</WithHelp>, value: m.pdfaConformance ?? t('metadata.notDeclared') },
+            { label: <WithHelp refs={{ standard: 'pdfua' }}>{t('metadata.pdfua')}</WithHelp>, value: m.pdfuaPart ? `PDF/UA-${m.pdfuaPart}` : t('metadata.notDeclared') },
+            { label: <WithHelp refs={iso('§14.7')}>{t('metadata.tagged')}</WithHelp>, value: d ? (d.isTagged ? t('metadata.taggedYes') : t('common:values.no')) : null },
             { label: t('metadata.structTree'), value: d ? (d.hasStructTree ? t('metadata.present') : t('metadata.absent')) : null },
             { label: t('metadata.pageLayout'), value: d?.pageLayout },
             { label: t('metadata.pageMode'), value: d?.pageMode },
-            { label: t('metadata.openAction'), value: d?.openAction ? tm(d.openAction) : null },
+            { label: <WithHelp refs={iso('§12.3.2 · §12.6')}>{t('metadata.openAction')}</WithHelp>, value: d?.openAction ? tm(d.openAction) : null },
             { label: t('metadata.portfolio'), value: d ? yesNo(d.isCollection) : null },
             ...Object.entries(d?.viewerPreferences ?? {}).map(([k, v]) => ({ label: t('metadata.preference', { name: k }), value: String(v) })),
           ]}

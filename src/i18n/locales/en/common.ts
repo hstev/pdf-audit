@@ -14,6 +14,7 @@ const common: Catalog<typeof es> = {
     errorTitle: 'The document could not be analyzed',
     analyzeAnother: 'Analyze another file',
     exportSuffix: 'audit',
+    repository: 'Source code on GitHub',
   },
 
   languages: {
@@ -114,6 +115,7 @@ const common: Catalog<typeof es> = {
     pagination: '{{label}} pagination',
     sectionError: 'This section could not be displayed',
     loading: 'Loading…',
+    standardHelp: 'Read {{ref}} (opens in a new tab)',
   },
 
   values: {

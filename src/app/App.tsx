@@ -9,6 +9,7 @@ import { baseName, downloadJson } from '@/lib/download';
 import { useTheme } from '@/lib/useTheme';
 import { useMessage } from '@/i18n/useMessage';
 import { Button, EmptyState } from '@/ui';
+import { GitHubLink } from './GitHubLink';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import styles from './App.module.css';
 
@@ -45,18 +46,21 @@ export function App() {
         <div className={styles.actions}>
           {phase === 'done' && (
             <>
-              <Button size="sm" icon={<Download />} onClick={exportReport}>
-                {t('app.exportJson')}
+              {/* En pantallas estrechas solo se ve el icono; el texto sigue disponible para lectores de pantalla. */}
+              <Button size="sm" icon={<Download />} onClick={exportReport} title={t('app.exportJson')}>
+                <span className={styles.label}>{t('app.exportJson')}</span>
               </Button>
-              <Button size="sm" variant="primary" icon={<FilePlus2 />} onClick={newAnalysis}>
-                {t('app.newAnalysis')}
+              <Button size="sm" variant="primary" icon={<FilePlus2 />} onClick={newAnalysis} title={t('app.newAnalysis')}>
+                <span className={styles.label}>{t('app.newAnalysis')}</span>
               </Button>
+              <span className={styles.divider} aria-hidden="true" />
             </>
           )}
           <LanguageSwitcher />
           <Button size="sm" variant="ghost" iconOnly icon={theme.resolved === 'dark' ? <Sun /> : <Moon />} onClick={theme.toggle}>
             {theme.resolved === 'dark' ? t('app.themeToLight') : t('app.themeToDark')}
           </Button>
+          <GitHubLink />
         </div>
       </header>
 

@@ -23,6 +23,11 @@
   gap: var(--space-4);
   height: var(--header-height);
   padding-inline: var(--space-4) var(--space-5);
+
+  @media (width < 720px) {
+    gap: var(--space-2);
+    padding-inline: var(--space-3);
+  }
   background: color-mix(in oklab, var(--surface) 92%, transparent);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--border);
@@ -50,12 +55,18 @@
 
 .brandText {
   display: grid;
+
+  @media (width < 460px) {
+    display: none;
+  }
+
   line-height: 1.2;
   min-width: 0;
 }
 
 .brandName {
   font-weight: 700;
+  white-space: nowrap;
   letter-spacing: -0.01em;
 }
 
@@ -73,6 +84,58 @@
   display: flex;
   align-items: center;
   gap: var(--space-2);
+  flex-shrink: 0;
+
+  @media (width < 720px) {
+    gap: var(--space-1);
+  }
+}
+
+/* Texto de los botones de la cabecera: se oculta (solo visualmente) en móvil. */
+.label {
+  @media (width < 720px) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+.divider {
+  width: 1px;
+  height: 20px;
+  margin-inline: var(--space-1);
+  background: var(--border);
+
+  @media (width < 720px) {
+    display: none;
+  }
+}
+
+.iconLink {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-md);
+  color: var(--text-muted);
+
+  & svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  &:hover {
+    background: var(--surface-hover);
+    color: var(--text);
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring);
+  }
 }
 
 .content {

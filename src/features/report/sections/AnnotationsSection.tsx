@@ -5,6 +5,7 @@ import type { AnnotationInfo } from '@/core/model/report';
 import { useMessage } from '@/i18n/useMessage';
 import { formatDateTime, formatNumber } from '@/lib/format';
 import { Badge, Button, Card, DataTable, KeyValueList, SectionHeader, layout } from '@/ui';
+import { iso } from '@/lib/standards';
 import { useReport } from '../ReportContext';
 import { annotationLabel } from './annotationLabel';
 import { Unavailable } from './Unavailable';
@@ -29,7 +30,7 @@ export function AnnotationsSection() {
 
   return (
     <div className={layout.stack}>
-      <SectionHeader title={t('annotations.title')} reference="ISO 32000-2 §12.5" description={t('annotations.description')} />
+      <SectionHeader title={t('annotations.title')} reference={iso('§12.5')} description={t('annotations.description')} />
       {types.length > 0 && (
         <div className={layout.chips}>
           {types.map(([subtype, n]) => (

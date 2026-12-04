@@ -1,7 +1,8 @@
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { formatNumber } from '@/lib/format';
-import { Badge, Card, DataTable, SectionHeader, TreeView, layout } from '@/ui';
+import { Badge, Card, DataTable, SectionHeader, TreeView, WithHelp, layout } from '@/ui';
+import { iso } from '@/lib/standards';
 import { childrenOf, valueSummary } from '../objects/pdfValueTree';
 import { useReport } from '../ReportContext';
 import { Unavailable } from './Unavailable';
@@ -30,7 +31,7 @@ export function ObjectsSection() {
 
   return (
     <div className={layout.stack}>
-      <SectionHeader title={t('objects.title')} reference="ISO 32000-2 §7.3 · §7.7" description={t('objects.description')} />
+      <SectionHeader title={t('objects.title')} reference={iso('§7.3 · §7.7')} description={t('objects.description')} />
       {table.truncated && (
         <Badge tone="warning">{t('objects.truncated', { shown: Object.keys(table.objects).length, total: table.count })}</Badge>
       )}
@@ -42,7 +43,7 @@ export function ObjectsSection() {
         ))}
       </div>
 
-      <Card title={t('objects.explorer')} description={t('objects.explorerDescription')}>
+      <Card title={<WithHelp refs={iso('§7.5.5 · §7.7.2')}>{t('objects.explorer')}</WithHelp>} description={t('objects.explorerDescription')}>
         <TreeView label={t('objects.explorerTree')} nodes={childrenOf('trailer', table.trailer, table, null)} defaultExpandedDepth={0} />
       </Card>
 

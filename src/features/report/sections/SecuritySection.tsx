@@ -1,7 +1,8 @@
 import { CircleCheck, CircleX, Code, Lock, LockOpen } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useMessage } from '@/i18n/useMessage';
-import { Badge, Card, CodeBlock, DataTable, EmptyState, KeyValueList, SectionHeader, layout } from '@/ui';
+import { Badge, Card, CodeBlock, DataTable, EmptyState, KeyValueList, SectionHeader, WithHelp, layout } from '@/ui';
+import { iso } from '@/lib/standards';
 import { useReport } from '../ReportContext';
 import { Unavailable } from './Unavailable';
 import styles from './sections.module.css';
@@ -26,12 +27,13 @@ export function SecuritySection() {
 
   return (
     <div className={layout.stack}>
-      <SectionHeader title={t('security.title')} reference="ISO 32000-2 §7.6 · §12.6" description={t('security.description')} />
+      <SectionHeader title={t('security.title')} reference={iso('§7.6 · §12.6')} description={t('security.description')} />
       <div className={layout.grid2}>
         <Card
           title={
             <>
-              {sec.encrypted ? <Lock aria-hidden="true" size={18} /> : <LockOpen aria-hidden="true" size={18} />} {t('security.encryption')}
+              {sec.encrypted ? <Lock aria-hidden="true" size={18} /> : <LockOpen aria-hidden="true" size={18} />}{' '}
+              <WithHelp refs={iso('§7.6')}>{t('security.encryption')}</WithHelp>
             </>
           }
         >
@@ -52,7 +54,7 @@ export function SecuritySection() {
             <EmptyState icon={<LockOpen />} title={t('security.notEncrypted')} />
           )}
         </Card>
-        <Card title={t('security.permissions')} description={enc ? t('security.permissionsFromP') : t('security.permissionsNoEncryption')}>
+        <Card title={<WithHelp refs={iso('§7.6.4.2')}>{t('security.permissions')}</WithHelp>} description={enc ? t('security.permissionsFromP') : t('security.permissionsNoEncryption')}>
           <ul className={styles.list} role="list">
             {sec.permissions.map((p) => (
               <li key={p.key} className={styles.permission}>
@@ -68,7 +70,7 @@ export function SecuritySection() {
         </Card>
       </div>
 
-      <Card title={t('security.javascript')} description={t('security.javascriptDescription')}>
+      <Card title={<WithHelp refs={iso('§12.6.4.17')}>{t('security.javascript')}</WithHelp>} description={t('security.javascriptDescription')}>
         {sec.scripts.length ? (
           <div className={layout.stack}>
             {sec.scripts.map((s, i) => (
@@ -92,7 +94,7 @@ export function SecuritySection() {
         )}
       </Card>
 
-      <Card title={t('security.actions')} description={t('security.actionsDescription')} flush>
+      <Card title={<WithHelp refs={iso('§12.6')}>{t('security.actions')}</WithHelp>} description={t('security.actionsDescription')} flush>
         <DataTable
           label={t('security.actions')}
           rows={actions}

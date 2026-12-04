@@ -6,6 +6,7 @@ import type { FormFieldNode } from '@/core/model/report';
 import { useMessage } from '@/i18n/useMessage';
 import { formatNumber } from '@/lib/format';
 import { Badge, Card, EmptyState, KeyValueList, SectionHeader, TreeView, layout, type TreeNode } from '@/ui';
+import { iso } from '@/lib/standards';
 import { useReport } from '../ReportContext';
 import { Unavailable } from './Unavailable';
 
@@ -21,7 +22,7 @@ export function FormsSection() {
 
   return (
     <div className={layout.stack}>
-      <SectionHeader title={t('forms.title')} reference="ISO 32000-2 §12.7" description={t('forms.description')} />
+      <SectionHeader title={t('forms.title')} reference={iso('§12.7')} description={t('forms.description')} />
       <Card title={t('forms.form')}>
         <KeyValueList
           columns={2}

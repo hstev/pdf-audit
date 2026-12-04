@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { formatBytes, formatDateTime } from '@/lib/format';
-import { Card, KeyValueList, SectionHeader, layout } from '@/ui';
+import { iso } from '@/lib/standards';
+import { Card, KeyValueList, SectionHeader, WithHelp, layout } from '@/ui';
 import { useReport } from '../ReportContext';
 
 export function FileSection() {
@@ -23,7 +24,7 @@ export function FileSection() {
             ]}
           />
         </Card>
-        <Card title={t('file.identifiers')} description={t('file.identifiersDescription')}>
+        <Card title={<WithHelp refs={iso('§14.4')}>{t('file.identifiers')}</WithHelp>} description={t('file.identifiersDescription')}>
           <KeyValueList
             items={[
               { label: t('file.permanentId'), value: lastTrailer?.id?.[0], mono: true, copy: lastTrailer?.id?.[0] },
@@ -43,7 +44,7 @@ export function FileSection() {
           />
         </Card>
       </div>
-      <Card title={t('file.hashes')} description={t('file.hashesDescription')}>
+      <Card title={<WithHelp refs={[{ standard: 'md5' }, { standard: 'sha' }]}>{t('file.hashes')}</WithHelp>} description={t('file.hashesDescription')}>
         <KeyValueList
           items={(hashes ?? []).map((h) => ({
             label: h.algorithm,

@@ -81,7 +81,7 @@ const report = {
     mime: 'Tipo MIME',
     lastModified: 'Última modificación (sistema de archivos)',
     identifiers: 'Identificadores del documento',
-    identifiersDescription: 'Identificador /ID del trailer (ISO 32000-2 §14.4).',
+    identifiersDescription: 'Identificador /ID del trailer.',
     permanentId: 'ID permanente',
     versionId: 'ID de la versión',
     idDiffers: 'Difiere del permanente: el archivo fue modificado',
@@ -151,7 +151,6 @@ const report = {
       high: 'Alto',
     },
     linearization: 'Diccionario de linealización',
-    linearizationDescription: 'ISO 32000-2, anexo F.',
   },
 
   metadata: {
@@ -345,7 +344,7 @@ const report = {
     script: 'Script {{index}}',
     noJavascript: 'No contiene JavaScript',
     actions: 'Acciones',
-    actionsDescription: 'Acciones encontradas en todos los objetos del documento (§12.6.4).',
+    actionsDescription: 'Acciones encontradas en todos los objetos del documento.',
     noActions: 'No se encontraron acciones.',
     columns: {
       type: 'Tipo',
@@ -479,7 +478,7 @@ const report = {
     none: 'El documento no contiene firmas digitales',
     noneDetail: 'No se encontraron diccionarios de firma con /ByteRange.',
     dss: 'Almacén de seguridad del documento (DSS)',
-    dssDescription: 'Información de validación a largo plazo (PAdES LTV, ISO 32000-2 §12.8.4.3).',
+    dssDescription: 'Información de validación a largo plazo (PAdES LTV).',
     dssCertificates: 'Certificados',
     dssOcsps: 'Respuestas OCSP',
     dssCrls: 'Listas CRL',
@@ -555,6 +554,7 @@ const report = {
     },
     chain: {
       label: 'Cadena de certificados',
+      standard: 'Certificados X.509 según RFC 5280.',
       empty: 'La firma no incluye certificados',
       signer: '· firmante',
       root: '· raíz',

@@ -2,6 +2,7 @@ import { Eye, ScanLine } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { describePageSize, formatNumber } from '@/lib/format';
 import { Badge, Button, Card, DataTable, KeyValueList, SectionHeader, StatCard, layout } from '@/ui';
+import { iso } from '@/lib/standards';
 import { useReport } from '../ReportContext';
 import { Unavailable } from './Unavailable';
 
@@ -17,7 +18,7 @@ export function PagesSection() {
 
   return (
     <div className={layout.stack}>
-      <SectionHeader title={t('pages.title')} reference="ISO 32000-2 §7.7.3" description={t('pages.description')} />
+      <SectionHeader title={t('pages.title')} reference={iso('§7.7.3')} description={t('pages.description')} />
       <div className={layout.stats}>
         <StatCard label={t('pages.stats.pages')} value={formatNumber(pages.length)} />
         <StatCard label={t('pages.stats.formats')} value={formatNumber(sizes.size)} detail={[...sizes].slice(0, 2).join(' · ')} />

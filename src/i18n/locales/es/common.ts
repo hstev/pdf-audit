@@ -12,6 +12,7 @@ const common = {
     errorTitle: 'No se pudo analizar el documento',
     analyzeAnother: 'Analizar otro archivo',
     exportSuffix: 'auditoria',
+    repository: 'Código fuente en GitHub',
   },
 
   languages: {
@@ -112,6 +113,7 @@ const common = {
     pagination: 'Paginación de {{label}}',
     sectionError: 'No se pudo mostrar esta sección',
     loading: 'Cargando…',
+    standardHelp: 'Consultar {{ref}} (se abre en una pestaña nueva)',
   },
 
   values: {

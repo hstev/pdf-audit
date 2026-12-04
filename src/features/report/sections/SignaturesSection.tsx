@@ -12,15 +12,18 @@ import {
   CodeBlock,
   DataTable,
   EmptyState,
+  HelpLink,
   KeyValueList,
   SectionHeader,
   StatusBadge,
   StatusIcon,
   Tabs,
   TreeView,
+  WithHelp,
   layout,
   type TreeNode,
 } from '@/ui';
+import { iso } from '@/lib/standards';
 import { useReport } from '../ReportContext';
 import { Unavailable } from './Unavailable';
 import sectionStyles from './sections.module.css';
@@ -39,7 +42,7 @@ export function SignaturesSection() {
 
   return (
     <div className={layout.stack}>
-      <SectionHeader title={t('signatures.title')} reference="ISO 32000-2 §12.8" description={t('signatures.description')} />
+      <SectionHeader title={t('signatures.title')} reference={[iso('§12.8'), { standard: 'cms' }, { standard: 'pades' }]} description={t('signatures.description')} />
       <p className={sectionStyles.callout}>
         <Info aria-hidden="true" />
         <span>{t('signatures.trustNote')}</span>
@@ -56,7 +59,7 @@ export function SignaturesSection() {
       )}
 
       {info.dss.present && (
-        <Card title={t('signatures.dss')} description={t('signatures.dssDescription')}>
+        <Card title={<WithHelp refs={[iso('§12.8.4.3'), { standard: 'pades' }]}>{t('signatures.dss')}</WithHelp>} description={t('signatures.dssDescription')}>
           <KeyValueList
             columns={2}
             items={[
@@ -107,9 +110,11 @@ function SignatureCard({ sig }: { sig: SignatureInfo }) {
             </Badge>
           )}
           {isTs && (
-            <Badge tone="info" icon={<Clock />}>
-              RFC 3161
-            </Badge>
+            <WithHelp refs={{ standard: 'tsp' }}>
+              <Badge tone="info" icon={<Clock />}>
+                RFC 3161
+              </Badge>
+            </WithHelp>
           )}
           <StatusBadge status={sig.overall} label={t(`signatures.overall.${sig.overall}`)} />
         </div>
@@ -184,15 +189,15 @@ function Properties({ sig }: { sig: SignatureInfo }) {
           { label: t('signatures.props.contact'), value: sig.contactInfo },
           { label: t('signatures.props.claimedTime'), value: sig.claimedSigningTime && formatDateTime(sig.claimedSigningTime) },
           { label: t('signatures.props.signingTime'), value: sig.signingTime && formatDateTime(sig.signingTime) },
-          { label: t('signatures.props.certification'), value: sig.certification ? tm(sig.certification.label) : null },
-          { label: t('signatures.props.lock'), value: sig.lockedFields ? tm(sig.lockedFields) : null },
+          { label: <WithHelp refs={iso('§12.8.2.2')}>{t('signatures.props.certification')}</WithHelp>, value: sig.certification ? tm(sig.certification.label) : null },
+          { label: <WithHelp refs={iso('§12.7.5.5')}>{t('signatures.props.lock')}</WithHelp>, value: sig.lockedFields ? tm(sig.lockedFields) : null },
         ]}
       />
       <KeyValueList
         items={[
           { label: t('signatures.props.filter'), value: `${sig.filter ?? '—'} / ${sig.subFilter ?? '—'}`, mono: true },
           { label: t('signatures.props.object'), value: sig.objectRef && `${sig.objectRef} R`, mono: true },
-          { label: t('signatures.props.byteRange'), value: sig.byteRange.length ? `[${sig.byteRange.join(' ')}]` : null, mono: true },
+          { label: <WithHelp refs={iso('§12.8.1')}>{t('signatures.props.byteRange')}</WithHelp>, value: sig.byteRange.length ? `[${sig.byteRange.join(' ')}]` : null, mono: true },
           {
             label: t('signatures.props.signedBytes'),
             value:
@@ -205,7 +210,7 @@ function Properties({ sig }: { sig: SignatureInfo }) {
           { label: t('signatures.props.signatureAlgorithm'), value: sig.signatureAlgorithm },
           { label: t('signatures.props.computedDigest'), value: sig.computedDigest, mono: true, copy: sig.computedDigest ?? undefined },
           { label: t('signatures.props.signedDigest'), value: sig.signedDigest, mono: true, copy: sig.signedDigest ?? undefined },
-          { label: t('signatures.props.revocationArchival'), value: yesNo(t, sig.hasRevocationInfoArchival) },
+          { label: <WithHelp refs={{ standard: 'ocsp' }}>{t('signatures.props.revocationArchival')}</WithHelp>, value: yesNo(t, sig.hasRevocationInfoArchival) },
         ]}
       />
     </div>
@@ -219,7 +224,7 @@ function Timestamp({ sig }: { sig: SignatureInfo }) {
     <div className={layout.stack}>
       <KeyValueList
         items={[
-          { label: t('signatures.ts.genTime'), value: ts.genTime && formatDateTime(ts.genTime) },
+          { label: <WithHelp refs={{ standard: 'tsp' }}>{t('signatures.ts.genTime')}</WithHelp>, value: ts.genTime && formatDateTime(ts.genTime) },
           { label: t('signatures.ts.tsa'), value: ts.tsaName },
           { label: t('signatures.ts.policy'), value: ts.policy, mono: true },
           { label: t('signatures.ts.serial'), value: ts.serialNumber, mono: true },
@@ -260,7 +265,9 @@ function Attributes({ sig }: { sig: SignatureInfo }) {
           ),
         },
         { key: 'name', header: t('signatures.attrs.columns.name'), render: (r) => tm(r.name) },
-        { key: 'oid', header: t('signatures.attrs.columns.oid'), render: (r) => <code className="muted">{r.oid}</code> },
+        {
+          key: 'oid',
+          header: <WithHelp refs={{ standard: 'cms', section: '§5.3' }}>{t('signatures.attrs.columns.oid')}</WithHelp>, render: (r) => <code className="muted">{r.oid}</code> },
         { key: 'value', header: t('signatures.attrs.columns.value'), render: (r) => <span className="mono">{tm(r.value)}</span> },
       ]}
     />
@@ -325,7 +332,14 @@ function CertificateChain({ certificates }: { certificates: CertificateInfo[] })
       });
     }
   });
-  return <TreeView label={t('signatures.chain.label')} nodes={roots} defaultExpandedDepth={1} />;
+  return (
+    <div className={layout.stack} style={{ gap: 'var(--space-2)' }}>
+      <p className={styles.standardNote}>
+        {t('signatures.chain.standard')} <HelpLink refs={{ standard: 'x509' }} />
+      </p>
+      <TreeView label={t('signatures.chain.label')} nodes={roots} defaultExpandedDepth={1} />
+    </div>
+  );
 }
 
 function commonName(cert: CertificateInfo) {

@@ -2,6 +2,8 @@ import { FileSearch, FileSignature, GitBranch, Lock, ShieldCheck, Upload } from 
 import { useId, useRef, useState, type DragEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { cx } from '@/lib/cx';
+import { iso } from '@/lib/standards';
+import { HelpLink } from '@/ui';
 import styles from './UploadScreen.module.css';
 
 const CAPABILITIES = [
@@ -39,7 +41,9 @@ export function UploadScreen({ onFile }: { onFile: (file: File) => void }) {
     <div className={styles.screen}>
       <div className={styles.intro}>
         <h1 className={styles.title}>{t('upload.title')}</h1>
-        <p className={styles.lead}>{t('upload.lead')}</p>
+        <p className={styles.lead}>
+          {t('upload.lead')} <HelpLink refs={iso()} />
+        </p>
       </div>
 
       <label

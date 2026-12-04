@@ -1,11 +1,13 @@
 import type { ReactNode } from 'react';
+import type { StandardRef } from '@/lib/standards';
+import { StandardReference } from './StandardReference';
 import styles from './SectionHeader.module.css';
 
 interface SectionHeaderProps {
   title: string;
   description?: ReactNode;
-  /** Referencia a la norma (p. ej. "ISO 32000-2 §12.8"). */
-  reference?: string;
+  /** Normas que describen el contenido (p. ej. ISO 32000-2 §12.8), con enlace a la fuente. */
+  reference?: StandardRef | StandardRef[];
   actions?: ReactNode;
 }
 
@@ -19,7 +21,11 @@ export function SectionHeader({ title, description, reference, actions }: Sectio
         {(description || reference) && (
           <p className={styles.description}>
             {description}
-            {reference && <span className={styles.reference}>{reference}</span>}
+            {reference && (
+              <span className={styles.reference}>
+                <StandardReference refs={reference} />
+              </span>
+            )}
           </p>
         )}
       </div>

@@ -5,7 +5,8 @@ import type { RevisionInfo } from '@/core/model/report';
 import { useMessage } from '@/i18n/useMessage';
 import { downloadBlob, baseName } from '@/lib/download';
 import { formatBytes, formatNumber } from '@/lib/format';
-import { Badge, Button, Card, DataTable, KeyValueList, SectionHeader, TreeView, layout, type Tone } from '@/ui';
+import { Badge, Button, Card, DataTable, KeyValueList, SectionHeader, TreeView, WithHelp, layout, type Tone } from '@/ui';
+import { iso } from '@/lib/standards';
 import { useReport } from '../ReportContext';
 import { Unavailable } from './Unavailable';
 import styles from './StructureSection.module.css';
@@ -25,10 +26,10 @@ export function StructureSection() {
 
   return (
     <div className={layout.stack}>
-      <SectionHeader title={t('structure.title')} reference="ISO 32000-2 §7.5" description={t('structure.description')} />
+      <SectionHeader title={t('structure.title')} reference={iso('§7.5')} description={t('structure.description')} />
 
       <div className={layout.grid2}>
-        <Card title={t('structure.syntax')}>
+        <Card title={<WithHelp refs={iso('§7.5.2')}>{t('structure.syntax')}</WithHelp>}>
           <KeyValueList
             items={[
               {
@@ -56,7 +57,7 @@ export function StructureSection() {
             ]}
           />
         </Card>
-        <Card title={t('structure.body')}>
+        <Card title={<WithHelp refs={iso('§7.5.7')}>{t('structure.body')}</WithHelp>}>
           <KeyValueList
             items={[
               { label: t('structure.definitions'), value: formatNumber(s.totalObjectDefinitions), hint: t('structure.definitionsHint') },
@@ -70,7 +71,7 @@ export function StructureSection() {
         </Card>
       </div>
 
-      <Card title={t('structure.revisionsTitle')} description={t('structure.revisionsDescription')}>
+      <Card title={<WithHelp refs={iso('§7.5.6')}>{t('structure.revisionsTitle')}</WithHelp>} description={t('structure.revisionsDescription')}>
         <ol className={styles.timeline} role="list">
           {s.revisions.map((rev) => (
             <li key={rev.index} className={styles.revision}>
@@ -189,7 +190,7 @@ export function StructureSection() {
       </Card>
 
       {s.linearizationDict && (
-        <Card title={t('structure.linearization')} description={t('structure.linearizationDescription')}>
+        <Card title={<WithHelp refs={iso('Annex F')}>{t('structure.linearization')}</WithHelp>}>
           <KeyValueList items={Object.entries(s.linearizationDict).map(([k, v]) => ({ label: `/${k}`, value: v, mono: true }))} />
         </Card>
       )}

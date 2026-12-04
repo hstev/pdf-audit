@@ -14,3 +14,4 @@ export { SeverityBadge, StatusBadge, StatusIcon, severityTone } from './Status';
 export { Tabs, type TabItem } from './Tabs';
 export { TreeView, type TreeNode } from './TreeView';
 export { ErrorBoundary } from './ErrorBoundary';
+export { HelpLink, StandardReference, WithHelp } from './StandardReference';
