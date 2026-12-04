@@ -11,12 +11,57 @@
           localStorage.getItem('color-scheme') ?? 'light dark';
       } catch {}
     </script>
+    <title>PDF Audit · Auditoría de documentos PDF</title>
     <meta
       name="description"
-      content="Auditoría de documentos PDF en el navegador: estructura, revisiones, metadatos, anotaciones, firmas digitales y más."
+      content="Audite documentos PDF en el navegador: estructura, revisiones, metadatos, firmas digitales, certificados y riesgos según ISO 32000-2. Código abierto; el archivo no sale de su equipo."
     />
+    <meta name="theme-color" content="#0b2a45" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <title>PDF Audit · Auditoría de documentos PDF</title>
+    <link rel="canonical" href="%VITE_SITE_URL%" />
+
+    <!-- Vista previa al compartir el enlace (Open Graph y X/Twitter). Las URL deben ser absolutas. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PDF Audit" />
+    <meta property="og:url" content="%VITE_SITE_URL%" />
+    <meta property="og:title" content="PDF Audit · Auditoría de documentos PDF en el navegador" />
+    <meta
+      property="og:description"
+      content="Estructura, revisiones, firmas digitales, certificados y riesgos de un PDF según ISO 32000-2. Código abierto y sin servidor: el archivo no sale de su equipo."
+    />
+    <meta property="og:image" content="%VITE_SITE_URL%og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="PDF Audit: auditoría de documentos PDF en el navegador" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="PDF Audit · Auditoría de documentos PDF en el navegador" />
+    <meta
+      name="twitter:description"
+      content="Estructura, revisiones, firmas digitales y riesgos de un PDF, analizados en su navegador."
+    />
+    <meta name="twitter:image" content="%VITE_SITE_URL%og-image.png" />
+    <meta name="twitter:image:alt" content="PDF Audit: auditoría de documentos PDF en el navegador" />
+
+    <!-- Datos estructurados para buscadores (schema.org). -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "PDF Audit",
+        "url": "%VITE_SITE_URL%",
+        "description": "Auditoría de documentos PDF en el navegador: estructura, revisiones, metadatos, firmas digitales y riesgos según ISO 32000-2.",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Cualquiera (navegador web)",
+        "inLanguage": ["es", "en"],
+        "isAccessibleForFree": true,
+        "license": "https://opensource.org/licenses/MIT",
+        "codeRepository": "https://github.com/hstev/pdf-audit",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

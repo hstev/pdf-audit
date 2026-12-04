@@ -60,6 +60,9 @@
   --accent-strong: light-dark(oklch(41% 0.13 245), oklch(82% 0.1 235));
   --accent-soft: light-dark(oklch(95% 0.025 245), oklch(30% 0.06 245));
   --accent-contrast: light-dark(white, oklch(20% 0.04 245));
+  /* Color de marca (logotipo): rojo, independiente del acento de la interfaz. */
+  --brand: light-dark(oklch(54% 0.21 27), oklch(60% 0.21 27));
+  --brand-contrast: white;
 
   /* Semantic states */
   --success: light-dark(oklch(50% 0.13 155), oklch(76% 0.14 155));

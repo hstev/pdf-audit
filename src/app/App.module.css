@@ -46,8 +46,8 @@
   width: 32px;
   height: 32px;
   border-radius: var(--radius-md);
-  background: var(--accent);
-  color: var(--accent-contrast);
+  background: var(--brand);
+  color: var(--brand-contrast);
   font-weight: 700;
   font-size: var(--text-sm);
   letter-spacing: 0.02em;

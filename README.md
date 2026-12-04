@@ -28,7 +28,7 @@ Herramienta de código abierto para auditar documentos PDF **íntegramente en el
 | **Resumen** | Veredicto, cifras clave y hallazgos ordenados por severidad. |
 | **Vista del documento** | Visor con texto seleccionable, zoom, ajuste al ancho o a la página, giro y resaltado de anotaciones. Se abre en una página concreta desde Páginas o Anotaciones (`#/viewer?page=N`). |
 | **Archivo e integridad** | Tamaño, tipo, identificadores `/ID` y huellas MD5, SHA-1, SHA-256 y SHA-512. |
-| **Estructura y revisiones** | Cabecera, tablas y flujos xref, trailers, linealización y actualizaciones incrementales. Cada revisión se puede descargar tal como estaba. Recuento de palabras clave de riesgo (como pdfid). |
+| **Estructura y revisiones** | Cabecera, tablas y flujos xref, trailers, linealización y línea temporal de actualizaciones incrementales con su fecha (sello de tiempo, firma o diccionario Info, indicando si está verificada). Cada revisión se puede descargar tal como estaba. Recuento de palabras clave de riesgo (como pdfid). |
 | **Metadatos** | Diccionario Info, paquete XMP, idioma y conformidad PDF/A y PDF/UA declarada. |
 | **Firmas digitales** | ByteRange y cobertura, digest, firma CMS, cadena de certificados X.509, sellos de tiempo RFC 3161, certificación DocMDP, bloqueo de campos y DSS (PAdES LTV). |
 | **Seguridad y acciones** | Cifrado (RC4, AES-128, AES-256), permisos, JavaScript con su evento disparador, acciones y enlaces externos. |
@@ -81,6 +81,8 @@ npm run dev        # http://localhost:5173
 ```bash
 npm run build -- --base=/mi-ruta/
 ```
+
+La URL pública se define en `.env` (`VITE_SITE_URL`): se usa en la URL canónica y en la vista previa al compartir el enlace (Open Graph y X/Twitter, con `public/og-image.png`, generada desde `docs/og-image.svg`).
 
 El repositorio incluye el flujo `.github/workflows/deploy.yml`. Con cada push a `main` ejecuta lint, pruebas y compilación con Node 24, y publica en GitHub Pages. Para activarlo, en **Settings → Pages** elija **GitHub Actions** como origen.
 

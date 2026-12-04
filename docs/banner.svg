@@ -31,7 +31,9 @@
   </g>
 
   <g font-family="Inter, 'Segoe UI', system-ui, sans-serif" fill="#ffffff">
-    <text x="80" y="140" font-size="68" font-weight="700" letter-spacing="-1.5">PDF Audit</text>
+    <rect x="80" y="82" width="72" height="72" rx="16" fill="#d1242f"/>
+    <text x="116" y="130" font-size="30" font-weight="700" text-anchor="middle">PA</text>
+    <text x="172" y="140" font-size="68" font-weight="700" letter-spacing="-1.5">PDF Audit</text>
     <text x="82" y="190" font-size="26" fill-opacity="0.85">Auditoría de documentos PDF en el navegador</text>
     <text x="82" y="246" font-size="18" fill="#7dd3fc">Estructura · Revisiones · Firmas digitales · Riesgos · ISO 32000-2</text>
   </g>
