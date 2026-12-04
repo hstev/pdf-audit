@@ -1,0 +1,146 @@
+.screen {
+  width: min(880px, 100%);
+  margin-inline: auto;
+  padding: clamp(var(--space-6), 6vh, 4rem) var(--space-5) var(--space-8);
+  display: grid;
+  gap: var(--space-6);
+}
+
+.intro {
+  text-align: center;
+}
+
+.title {
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  letter-spacing: -0.025em;
+}
+
+.lead {
+  margin: var(--space-2) auto 0;
+  max-width: 60ch;
+  color: var(--text-muted);
+  font-size: var(--text-lg);
+}
+
+.dropzone {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  padding: clamp(var(--space-8), 7vh, 4rem) var(--space-6);
+  border: 2px dashed var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  cursor: pointer;
+  text-align: center;
+  transition: border-color 0.15s, background-color 0.15s, box-shadow 0.15s;
+
+  &:hover {
+    border-color: var(--accent);
+  }
+
+  &:has(input:focus-visible) {
+    border-color: var(--accent);
+    box-shadow: var(--focus-ring);
+  }
+}
+
+.dragging {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.dropIcon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  margin-bottom: var(--space-2);
+
+  & svg {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+.dropTitle {
+  font-size: var(--text-xl);
+  font-weight: 600;
+}
+
+.dropHint {
+  color: var(--text-muted);
+}
+
+.browse {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.error {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--danger-soft);
+  color: var(--danger);
+  text-align: center;
+}
+
+.privacy {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+
+  & svg {
+    width: 15px;
+    height: 15px;
+    color: var(--success);
+  }
+}
+
+.capabilities {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr));
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.capability {
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.capIcon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  background: var(--surface-3);
+  color: var(--text-muted);
+
+  & svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.capTitle {
+  font-size: var(--text-md);
+}
+
+.capText {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}

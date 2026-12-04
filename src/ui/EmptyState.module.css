@@ -1,0 +1,32 @@
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  padding: var(--space-8) var(--space-4);
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--surface-3);
+
+  & svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.title {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.body {
+  max-width: 52ch;
+  font-size: var(--text-sm);
+}

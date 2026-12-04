@@ -1,0 +1,223 @@
+.loading {
+  display: grid;
+  gap: var(--space-2);
+  max-width: 480px;
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
+
+.viewer {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.group {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.pageForm {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+}
+
+.pageInput {
+  width: 4.5ch;
+  height: 30px;
+  padding-inline: var(--space-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  field-sizing: content;
+  min-width: 4.5ch;
+
+  &:focus-visible {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: var(--focus-ring);
+  }
+}
+
+.pageTotal {
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.zoomValue {
+  min-width: 5ch;
+  text-align: center;
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.pressed {
+  background: var(--accent-soft, var(--surface-hover));
+  color: var(--accent);
+}
+
+.scroller {
+  position: relative;
+  height: max(480px, calc(100dvh - var(--header-height) - 220px));
+  overflow: auto;
+  padding: var(--page-gap);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--page-gap);
+  /* Fondo neutro tipo «mesa de trabajo», distinto en cada tema. */
+  background: light-dark(var(--gray-100, #eef0f3), oklch(18% 0.01 250));
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: inset var(--focus-ring);
+  }
+}
+
+.page {
+  position: relative;
+  flex: none;
+  /* El papel siempre es claro: el documento conserva sus colores en tema oscuro. */
+  background: white;
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.12),
+    0 4px 12px rgb(0 0 0 / 0.08);
+  /* Las páginas lejanas no se maquetan ni pintan. */
+  content-visibility: auto;
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.annotations {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.annotation {
+  position: absolute;
+  border: 1.5px solid oklch(62% 0.19 45);
+  background: oklch(80% 0.15 75 / 0.18);
+  border-radius: 2px;
+  pointer-events: auto;
+
+  &[data-subtype='Link'] {
+    border-color: oklch(55% 0.16 250);
+    background: oklch(70% 0.12 250 / 0.12);
+  }
+
+  &[data-subtype='Widget'] {
+    border-color: oklch(55% 0.14 160);
+    background: oklch(75% 0.1 160 / 0.12);
+  }
+}
+
+.pageStatus {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: var(--space-4);
+  color: oklch(45% 0.02 250);
+  font-size: var(--text-sm);
+  text-align: center;
+}
+
+/* Capa de texto de pdf.js (adaptada de pdf_viewer.css, licencia Apache-2.0). */
+.page :global(.textLayer) {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  opacity: 1;
+  line-height: 1;
+  text-align: initial;
+  letter-spacing: normal;
+  word-spacing: normal;
+  text-size-adjust: none;
+  forced-color-adjust: none;
+  transform-origin: 0 0;
+  caret-color: CanvasText;
+  z-index: 1;
+  --min-font-size: 1;
+  --text-scale-factor: calc(var(--total-scale-factor) * var(--min-font-size));
+  --min-font-size-inv: calc(1 / var(--min-font-size));
+
+  & :is(span, br) {
+    color: transparent;
+    position: absolute;
+    white-space: pre;
+    cursor: text;
+    transform-origin: 0% 0%;
+    user-select: text;
+  }
+
+  & > :not(:global(.markedContent)),
+  & :global(.markedContent) span:not(:global(.markedContent)) {
+    z-index: 1;
+    --font-height: 0;
+    font-size: calc(var(--text-scale-factor) * var(--font-height));
+    --scale-x: 1;
+    --rotate: 0deg;
+    transform: rotate(var(--rotate)) scaleX(var(--scale-x)) scale(var(--min-font-size-inv));
+  }
+
+  & :global(.markedContent) {
+    display: contents;
+  }
+
+  & span[role='img'] {
+    user-select: none;
+    cursor: default;
+  }
+
+  & ::selection {
+    background: color-mix(in srgb, AccentColor, transparent 50%);
+    color: transparent;
+  }
+
+  & br::selection {
+    background: transparent;
+  }
+
+  & :global(.endOfContent) {
+    display: block;
+    position: absolute;
+    inset: 100% 0 0;
+    z-index: 0;
+    cursor: default;
+    user-select: none;
+  }
+
+  &:global(.selecting) :global(.endOfContent) {
+    top: 0;
+  }
+}

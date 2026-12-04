@@ -1,0 +1,116 @@
+.progress {
+  --progress-bar-radius: 1e5px;
+  --progress-bar-track: var(--surface-3);
+  --progress-bar-fill: var(--accent);
+  --progress-bar-indeterminate-size: 30%;
+  --progress-bar-indeterminate-animation-duration: 1.4s;
+
+  appearance: none;
+  border: 0 solid;
+  overflow: clip;
+  container-type: inline-size;
+  display: block;
+  width: 100%;
+  border-radius: var(--progress-bar-radius);
+  background: var(--progress-bar-track);
+
+  @media (prefers-reduced-motion: reduce) {
+    --progress-bar-indeterminate-animation-duration: 10s;
+  }
+}
+
+.md {
+  height: 8px;
+}
+
+.sm {
+  height: 4px;
+}
+
+.progress:indeterminate {
+  --progress-bar-animation: var(
+    --progress-bar-indeterminate-animation,
+    progress-bar-indeterminate var(--progress-bar-indeterminate-animation-duration) infinite linear
+  );
+}
+
+.progress:dir(rtl) {
+  --progress-bar-indeterminate-animation: progress-bar-indeterminate
+    var(--progress-bar-indeterminate-animation-duration) infinite linear reverse;
+}
+
+.progress::-webkit-progress-bar {
+  background: transparent;
+}
+
+.progress::-webkit-progress-value {
+  background: var(--progress-bar-fill);
+  border-radius: var(--progress-bar-radius);
+  transition: inline-size 0.3s;
+  animation: var(--progress-bar-animation, revert-rule);
+}
+
+.progress::-moz-progress-bar {
+  background: var(--progress-bar-fill);
+  border-radius: var(--progress-bar-radius);
+  transition: inline-size 0.3s;
+  animation: var(--progress-bar-animation, revert-rule);
+}
+
+@keyframes progress-bar-indeterminate {
+  from,
+  to {
+    inline-size: var(--progress-bar-indeterminate-size);
+    margin-right: auto;
+  }
+  from {
+    translate: -100%;
+  }
+  to {
+    translate: 100cqi;
+  }
+}
+
+/* ---------- Spinner (progress indeterminado en forma de anillo) ---------- */
+
+.spinner:indeterminate::-webkit-progress-bar,
+.spinner:indeterminate::-webkit-progress-value {
+  display: none;
+  background: none;
+}
+
+.spinner:indeterminate::-moz-progress-bar {
+  display: none;
+  background: none;
+}
+
+.spinner:indeterminate {
+  --thickness: 2.5px;
+  --spinner-color: var(--accent);
+  --track-color: var(--surface-3);
+  appearance: none;
+  flex-shrink: 0;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  border: 0;
+  background: conic-gradient(from 90deg, var(--spinner-color) 0 110deg, transparent 0) var(--track-color);
+  mask-image: radial-gradient(farthest-side, transparent calc(100% - var(--thickness)), black calc(100% - var(--thickness)));
+  animation: spinner-rotate 0.9s linear infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation-duration: 6s;
+  }
+
+  @media (forced-colors: active) {
+    forced-color-adjust: none;
+    --spinner-color: CanvasText;
+    --track-color: Canvas;
+  }
+}
+
+@keyframes spinner-rotate {
+  to {
+    rotate: 1turn;
+  }
+}

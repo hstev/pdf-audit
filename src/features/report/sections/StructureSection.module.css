@@ -1,0 +1,77 @@
+.timeline {
+  display: grid;
+  gap: 0;
+}
+
+.revision {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  gap: var(--space-4);
+  position: relative;
+  padding-bottom: var(--space-5);
+
+  &:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    left: 15px;
+    top: 32px;
+    bottom: 0;
+    border-left: 2px solid var(--border);
+  }
+
+  &:last-child {
+    padding-bottom: 0;
+  }
+}
+
+.marker {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 700;
+  font-size: var(--text-sm);
+  border: 2px solid var(--surface);
+  box-shadow: 0 0 0 1px var(--border);
+}
+
+.revBody {
+  min-width: 0;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.revHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 32px;
+
+  & h4 {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-md);
+  }
+}
+
+.revBadges {
+  display: flex;
+  gap: var(--space-1);
+  margin-right: auto;
+}
+
+.revMeta {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+.objects {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}

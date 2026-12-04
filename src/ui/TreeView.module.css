@@ -1,0 +1,82 @@
+.tree,
+.group {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.group {
+  margin-left: 13px;
+  padding-left: var(--space-2);
+  border-left: 1px solid var(--border);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: 30px;
+  padding: 3px var(--space-2) 3px 2px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  text-align: left;
+  font-size: var(--text-md);
+
+  &:is(button) {
+    cursor: pointer;
+  }
+
+  &:hover {
+    background: var(--surface-hover);
+  }
+}
+
+.chevron {
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  color: var(--text-subtle);
+  transition: rotate 0.15s;
+
+  & svg {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+.open {
+  rotate: 90deg;
+}
+
+.hiddenChevron {
+  visibility: hidden;
+}
+
+.icon {
+  display: inline-flex;
+  color: var(--text-muted);
+
+  & svg {
+    width: 15px;
+    height: 15px;
+  }
+}
+
+.label {
+  min-width: 0;
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+
+.meta {
+  flex-shrink: 0;
+  color: var(--text-subtle);
+  font-size: var(--text-xs);
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: center;
+}
