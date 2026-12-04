@@ -35,9 +35,7 @@ export function App() {
       </a>
       <header className={styles.header}>
         <div className={styles.brand}>
-          <span className={styles.mark} aria-hidden="true">
-            PA
-          </span>
+          <img className={styles.mark} src={`${import.meta.env.BASE_URL}logo.svg`} alt="" width={32} height={32} />
           <span className={styles.brandText}>
             <span className={styles.brandName}>{t('app.name')}</span>
             <span className={styles.brandTag}>{t('app.tagline')}</span>
